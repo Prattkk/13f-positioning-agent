@@ -51,16 +51,17 @@ out-of-scope judgment queries refused rather than answered.
 
 ## Run it
 ```bash
-pip install lxml          # only external dependency
+pip install -r requirements.txt        # lxml + optional LLM/dashboard deps
 python3 cli.py            # interactive
 python3 cli.py "top holders of AAPL"   # one-shot
 python3 validate.py       # run the evaluation harness (expect 36/36)
 ```
 Type `help` inside the REPL for example queries.
+The deterministic router needs no API key. For LLM Text-to-SQL, set one of
+`GROQ_API_KEY` / `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GOOGLE_API_KEY`.
 
 Optional dashboard:
 ```bash
-pip install fastapi uvicorn          # backend deps
 uvicorn api:app --port 8000          # from dashboard/
 cd dashboard/frontend && npm install && npm run dev   # http://localhost:5173
 ```

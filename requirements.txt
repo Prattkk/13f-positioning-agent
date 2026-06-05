@@ -1,0 +1,13 @@
+# Core ingest dependency (EDGAR XML parsing)
+lxml>=5.0
+
+# LLM Text-to-SQL — only one provider is required; the agent auto-detects which
+# key is set. Install the SDK for the provider you plan to use. All are optional;
+# with no key the deterministic router still answers every query.
+openai>=1.40          # also used for Groq (OpenAI-compatible API)
+anthropic>=0.40       # optional
+google-genai>=1.0     # optional (Gemini)
+
+# Dashboard backend (optional — only needed to run the FastAPI/React UI)
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
