@@ -1,0 +1,32 @@
+# Secrets — never commit
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node / frontend
+node_modules/
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+
+# Build / OS / bulk artifacts
+*.zip
+.DS_Store
+*.sqlite-wal
+*.sqlite-shm
+positioning.db-wal
+positioning.db-shm
+
+# Editor / tooling
+.claude/
+.vscode/
+
+# Personal notes (not for the shared repo)
+README_CLOUD.md
+INTERVIEW_PREP.md
+
+# Stray
+.Rhistory

@@ -1,0 +1,281 @@
+{
+ "AAPL ownership trajectory": {
+  "caveats": [
+   "13F reports LONG positions only; shorts, cash, and non-13(f) holdings are not captured.",
+   "Figures are point-in-time as of the report date and lag reality by up to ~45 days (often more).",
+   "DEMO SCOPE: only 8 managers are ingested, so rankings are 'among these filers', not all 13F filers."
+  ],
+  "freshness": {
+   "as_of": "2026-03-31",
+   "reporting_deadline": "2026-05-15",
+   "staleness_days_today": 61
+  },
+  "intent": "ownership_trajectory",
+  "security": "AAPL",
+  "status": "ok",
+  "trajectory": [
+   {
+    "holders_in_demo_set": 3,
+    "quarter": "2025-06-30",
+    "shares": 5006358,
+    "value_usd": 1027158560
+   },
+   {
+    "holders_in_demo_set": 4,
+    "quarter": "2025-09-30",
+    "shares": 239607328,
+    "value_usd": 61011216163
+   },
+   {
+    "holders_in_demo_set": 3,
+    "quarter": "2025-12-31",
+    "shares": 229853869,
+    "value_usd": 62488072826
+   },
+   {
+    "holders_in_demo_set": 4,
+    "quarter": "2026-03-31",
+    "shares": 232896808,
+    "value_usd": 59106884180
+   }
+  ]
+ },
+ "Berkshire top positions": {
+  "caveats": [
+   "13F reports LONG positions only; shorts, cash, and non-13(f) holdings are not captured.",
+   "Figures are point-in-time as of the report date and lag reality by up to ~45 days (often more).",
+   "DEMO SCOPE: only 8 managers are ingested, so rankings are 'among these filers', not all 13F filers."
+  ],
+  "freshness": {
+   "as_of": "2026-03-31",
+   "reporting_deadline": "2026-05-15",
+   "staleness_days_today": 61
+  },
+  "intent": "manager_portfolio",
+  "manager": "Berkshire Hathaway",
+  "positions": [
+   {
+    "issuer": "APPLE INC",
+    "shares": 224043808,
+    "ticker": "AAPL",
+    "value_usd": 56860078033
+   },
+   {
+    "issuer": "AMERICAN EXPRESS CO",
+    "shares": 151610700,
+    "ticker": "AXP",
+    "value_usd": 45859204536
+   },
+   {
+    "issuer": "COCA COLA CO",
+    "shares": 399543529,
+    "ticker": "KO",
+    "value_usd": 30385285380
+   },
+   {
+    "issuer": "BANK AMERICA CORP",
+    "shares": 501578665,
+    "ticker": null,
+    "value_usd": 24451959919
+   },
+   {
+    "issuer": "OCCIDENTAL PETE CORP",
+    "shares": 264941431,
+    "ticker": null,
+    "value_usd": 17221193015
+   },
+   {
+    "issuer": "CHEVRON CORPORATION",
+    "shares": 80921598,
+    "ticker": "CVX",
+    "value_usd": 16742678626
+   },
+   {
+    "issuer": "ALPHABET INC",
+    "shares": 54233098,
+    "ticker": "GOOG",
+    "value_usd": 15595269661
+   },
+   {
+    "issuer": "CHUBB LTD SWITZ",
+    "shares": 34249183,
+    "ticker": null,
+    "value_usd": 11162836215
+   },
+   {
+    "issuer": "MOODYS CORP",
+    "shares": 24597678,
+    "ticker": null,
+    "value_usd": 10730737028
+   },
+   {
+    "issuer": "KRAFT HEINZ CO",
+    "shares": 325634818,
+    "ticker": null,
+    "value_usd": 7323527057
+   }
+  ],
+  "status": "ok"
+ },
+ "is NVDA crowded": {
+  "caveats": [
+   "13F reports LONG positions only; shorts, cash, and non-13(f) holdings are not captured.",
+   "Figures are point-in-time as of the report date and lag reality by up to ~45 days (often more).",
+   "DEMO SCOPE: only 8 managers are ingested, so rankings are 'among these filers', not all 13F filers."
+  ],
+  "definition": "HHI = sum of squared (each filer value / total in-scope filer value).",
+  "freshness": {
+   "as_of": "2026-03-31",
+   "reporting_deadline": "2026-05-15",
+   "staleness_days_today": 61
+  },
+  "hhi": 0.338,
+  "holders_in_demo_set": 5,
+  "intent": "crowding",
+  "interpretation": "moderately concentrated",
+  "security": "NVDA",
+  "status": "ok"
+ },
+ "most owned names": {
+  "as_of": "2026-03-31",
+  "caveats": [
+   "13F reports LONG positions only; shorts, cash, and non-13(f) holdings are not captured.",
+   "Figures are point-in-time as of the report date and lag reality by up to ~45 days (often more).",
+   "DEMO SCOPE: only 8 managers are ingested, so rankings are 'among these filers', not all 13F filers."
+  ],
+  "consensus_names": [
+   {
+    "holders_in_demo_set": 6,
+    "issuer": "ALPHABET INC",
+    "ticker": "GOOG",
+    "total_value_usd": 20208882187
+   },
+   {
+    "holders_in_demo_set": 6,
+    "issuer": "MICROSOFT CORP",
+    "ticker": "MSFT",
+    "total_value_usd": 4433409186
+   },
+   {
+    "holders_in_demo_set": 6,
+    "issuer": "ALPHABET INC",
+    "ticker": "GOOGL",
+    "total_value_usd": 2473225252
+   },
+   {
+    "holders_in_demo_set": 5,
+    "issuer": "NVIDIA CORPORATION",
+    "ticker": "NVDA",
+    "total_value_usd": 6865786696
+   },
+   {
+    "holders_in_demo_set": 4,
+    "issuer": "APPLE INC",
+    "ticker": "AAPL",
+    "total_value_usd": 59106884180
+   },
+   {
+    "holders_in_demo_set": 4,
+    "issuer": "AMERICAN EXPRESS CO",
+    "ticker": "AXP",
+    "total_value_usd": 46154441047
+   },
+   {
+    "holders_in_demo_set": 4,
+    "issuer": "COCA COLA CO",
+    "ticker": "KO",
+    "total_value_usd": 30893177517
+   },
+   {
+    "holders_in_demo_set": 4,
+    "issuer": "CHEVRON CORPORATION",
+    "ticker": "CVX",
+    "total_value_usd": 17455366418
+   },
+   {
+    "holders_in_demo_set": 4,
+    "issuer": "ADVANCED MICRO DEVICES INC",
+    "ticker": "AMD",
+    "total_value_usd": 478513841
+   },
+   {
+    "holders_in_demo_set": 3,
+    "issuer": "AIRBNB INC",
+    "ticker": "ABNB",
+    "total_value_usd": 615948885
+   }
+  ],
+  "definition": "Names held by >=2 demo filers in the latest quarter, ranked by holder count.",
+  "freshness": {
+   "as_of": "2026-03-31",
+   "reporting_deadline": "2026-05-15",
+   "staleness_days_today": 61
+  },
+  "intent": "consensus",
+  "status": "ok"
+ },
+ "top holders of $AAPL": {
+  "caveats": [
+   "13F reports LONG positions only; shorts, cash, and non-13(f) holdings are not captured.",
+   "Figures are point-in-time as of the report date and lag reality by up to ~45 days (often more).",
+   "DEMO SCOPE: only 8 managers are ingested, so rankings are 'among these filers', not all 13F filers."
+  ],
+  "confidence": "high",
+  "freshness": {
+   "as_of": "2026-03-31",
+   "reporting_deadline": "2026-05-15",
+   "staleness_days_today": 61
+  },
+  "holders": [
+   {
+    "manager": "Berkshire Hathaway",
+    "shares": 224043808,
+    "value_usd": 56860078033
+   },
+   {
+    "manager": "Citadel Advisors",
+    "shares": 5213870,
+    "value_usd": 1323228067
+   },
+   {
+    "manager": "Renaissance Technologies",
+    "shares": 3075638,
+    "value_usd": 780569445
+   },
+   {
+    "manager": "Bridgewater Associates",
+    "shares": 563492,
+    "value_usd": 143008635
+   }
+  ],
+  "intent": "holder_list",
+  "provenance": [
+   {
+    "accession": "0001193125-26-226661",
+    "filed": "2026-05-15",
+    "form": "13F-HR",
+    "manager": "Berkshire Hathaway"
+   },
+   {
+    "accession": "0001350694-26-000002",
+    "filed": "2026-05-15",
+    "form": "13F-HR",
+    "manager": "Bridgewater Associates"
+   },
+   {
+    "accession": "0001037389-26-000033",
+    "filed": "2026-05-14",
+    "form": "13F-HR",
+    "manager": "Renaissance Technologies"
+   },
+   {
+    "accession": "0001104659-26-062477",
+    "filed": "2026-05-15",
+    "form": "13F-HR",
+    "manager": "Citadel Advisors"
+   }
+  ],
+  "security": "AAPL",
+  "status": "ok"
+ }
+}
