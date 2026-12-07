@@ -1,21 +1,20 @@
-# 13F Positioning Agent — Working Prototype
+# 13F Positioning Agent
 
-A runnable companion to the written specification. It ingests **real 13F filings
-from SEC EDGAR** for 8 well-known managers, loads them into a local SQLite
-warehouse, and answers natural-language positioning queries the way the spec
-describes — with staleness, scope, and long-only caveats on every response, and
-out-of-scope judgment queries refused rather than answered.
+An LLM-assisted query engine for institutional positioning built on SEC Form 13F
+filings. It ingests **real 13F filings from SEC EDGAR** for 8 well-known managers,
+loads them into a local SQLite warehouse, and answers natural-language positioning
+queries with staleness, scope, and long-only caveats on every response.
+Out-of-scope judgment queries are refused rather than answered.
 
-> The technical exercise asks for a written spec and notes that working code is a
-> *subsequent* exercise. This prototype is an optional proof that the spec is
-> buildable and that its design decisions hold up against real data.
+Every number comes from deterministic SQL with provenance back to the filing's
+accession number, and a **36-check evaluation harness** verifies data integrity,
+point-in-time correctness, and response determinism.
 
 ## What is real
 - **Live data from SEC EDGAR.** Filings, holdings, CUSIPs, share counts, and dollar
   values are pulled from actual 13F submissions via the EDGAR submissions API and
   the information-table XML.
-- **CUSIP → ticker/FIGI** resolution via the free OpenFIGI API (validates the spec's
-  FIGI strategy).
+- **CUSIP → ticker/FIGI** resolution via the free OpenFIGI API.
 - **Value normalization.** Confirmed empirically that post-2023 filings report whole
   dollars (not thousands); the loader detects and sanity-checks scale per filing.
 - **Amendment handling.** Distinguishes a full RESTATEMENT (supersede) from an
@@ -28,7 +27,7 @@ out-of-scope judgment queries refused rather than answered.
   Bridgewater, Renaissance, Citadel, Tiger Global, Appaloosa. So "top holders of X"
   means *among these filers*. Every response says so.
 - **~646 tickers resolved** (the most-held names by value). The long tail stays
-  unresolved on purpose and surfaces as `status: partial` — demonstrating the spec's
+  unresolved on purpose and surfaces as `status: partial` — demonstrating
   unresolved-CUSIP handling rather than hiding it.
 - **Deterministic router.** Intent classification + entity extraction use keywords/
   regex so the demo is reproducible with no API key. In production this exact slot is
@@ -40,12 +39,12 @@ out-of-scope judgment queries refused rather than answered.
 - `agent.py` — the agent: intent routing, deterministic SQL, structured responses
   with provenance (accession numbers), confidence scoring, and a float-% query that
   pulls real shares-outstanding from the issuer's SEC filings.
-- `cli.py` — interactive REPL for the live demo.
+- `cli.py` — interactive REPL.
 - `validate.py` — evaluation harness (**36 checks** across 11 disciplines: data-quality
   invariants, golden set, float math, scope discipline, determinism, routing parity,
   materialized-table integrity, SQL-safety guards, narrative grounding, extended golden
   set, and a byte-identical response snapshot). Run it to prove correctness.
-- `positioning.db` — prebuilt SQLite warehouse (so it runs offline at the interview).
+- `positioning.db` — prebuilt SQLite warehouse (so the demo runs offline).
 - `dashboard/` — optional FastAPI backend (`api.py`) + Vite/React frontend. The CLI is
   the primary demo; the dashboard is a visual layer over the same `PositioningAgent`.
 
@@ -82,7 +81,7 @@ cd dashboard/frontend && npm install && npm run dev   # http://localhost:5173
 
 ## Design decisions & tradeoffs
 
-The decisions an interviewer is most likely to probe, and why each was made:
+The key design decisions, and why each was made:
 
 - **LLM never computes a number.** The LLM only classifies intent / writes SQL; SQLite
   does 100% of the arithmetic. A confident wrong number is the worst failure mode for a
@@ -119,6 +118,6 @@ python3 ingest.py figi    # resolve CUSIPs via OpenFIGI (resumable)
 
 ## Known real-world quirks visible in the data
 - A few CUSIPs map to historical tickers (e.g. Chevron shows a legacy symbol) — a
-  reference-data freshness issue, exactly the kind the spec flags as an open question.
+  reference-data freshness issue, exactly the kind any production system has to handle.
 - Scion's small book shows several `ticker: null` names (outside the resolved top set),
   correctly surfaced rather than dropped.
