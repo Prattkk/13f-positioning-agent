@@ -111,7 +111,9 @@ The key design decisions, and why each was made:
   `partial`, never silently dropped. Every response carries the demo-scope caveat.
 
 ## To rebuild the database from scratch
+SEC requires a User-Agent with your contact details, so set it first:
 ```bash
+export SEC_USER_AGENT="Your Name your.email@example.com"
 python3 ingest.py load    # SEC fetch + parse + load (no API key)
 python3 ingest.py figi    # resolve CUSIPs via OpenFIGI (resumable)
 ```

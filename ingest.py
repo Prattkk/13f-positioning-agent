@@ -14,7 +14,9 @@ This is a scoped demo, not the full institutional universe. See README.
 import urllib.request, urllib.error, json, time, sqlite3, os, sys
 from lxml import etree
 
-UA = {'User-Agent': 'Acephale Technical Exercise - Prateek Verma (vermaprateek1109@gmail.com)'}
+# SEC requires a descriptive User-Agent with a contact email.
+# Set it before ingesting: export SEC_USER_AGENT="Your Name your.email@example.com"
+UA = {'User-Agent': os.environ.get('SEC_USER_AGENT', '13F Positioning Agent (set SEC_USER_AGENT)')}
 DB = os.path.join(os.path.dirname(__file__), 'positioning.db')
 
 # Verified CIKs (confirmed live against EDGAR submissions API).

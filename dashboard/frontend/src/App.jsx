@@ -581,7 +581,7 @@ function App() {
 
       <footer className="main-footer">
         <p>13F Positioning Agent prototype is fully offline-compliant. Utilizes local SQLite indexes and structured LLM queries.</p>
-        <span className="footer-copyright">© 2026 Acephale Exercise</span>
+        <span className="footer-copyright">© 2026 Prateek Verma</span>
       </footer>
     </div>
   )

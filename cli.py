@@ -149,7 +149,7 @@ def main():
 
     # Header
     print(c(C.BOLD, '═' * 64))
-    print(c(C.BOLD, ' Acephale 13F Positioning Agent'))
+    print(c(C.BOLD, ' 13F Positioning Agent'))
     print(c(C.DIM,  ' 8 real managers · live SEC EDGAR data · Text-to-SQL engine'))
     if a.llm_enabled:
         print(c(C.GREEN, f' ✓ LLM enabled ({a.llm_provider})'))

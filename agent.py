@@ -1,7 +1,7 @@
 """
 Positioning Agent (13F) — query engine.
 
-Design rules enforced here (straight from the spec):
+Design rules enforced here:
   * The LLM translates natural language to SQL; the SQLite database executes all math.
   * Every response carries freshness (as-of + staleness), scope, and long-only caveats.
   * Out-of-scope judgment queries are refused with a structured snapshot.
@@ -30,7 +30,8 @@ load_env()
 
 DB = os.path.join(os.path.dirname(__file__), 'positioning.db')
 TODAY = datetime.date(2026, 5, 31)
-UA = {'User-Agent': 'Acephale Exercise Prateek (vermaprateek1109@gmail.com)'}
+# SEC requires a descriptive User-Agent with a contact email (set SEC_USER_AGENT in .env).
+UA = {'User-Agent': os.environ.get('SEC_USER_AGENT', '13F Positioning Agent (set SEC_USER_AGENT)')}
 
 OUT_OF_SCOPE_HINTS = ['good time to buy', 'should i buy', 'should i sell', 'is it a good',
                       'worth buying', 'good time to', 'recommend', 'undervalued', 'overvalued']
